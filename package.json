@@ -1,0 +1,17 @@
+{
+  "name": "header-modifier-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension to modify HTTP request headers per domain",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": ["**/tests/**/*.test.js"]
+  }
+}
+

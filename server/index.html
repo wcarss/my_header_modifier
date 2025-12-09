@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header Test Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-get {
+            background-color: #4CAF50;
+        }
+
+        .btn-post {
+            background-color: #2196F3;
+        }
+
+        .btn-patch {
+            background-color: #FF9800;
+        }
+
+        .btn-delete {
+            background-color: #f44336;
+        }
+
+        .btn-put {
+            background-color: #9C27B0;
+        }
+
+        .response-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .response-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .response-box {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .loading {
+            color: #999;
+            font-style: italic;
+        }
+
+        .error {
+            color: #f44336;
+        }
+
+        .success {
+            color: #4CAF50;
+        }
+
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #1976d2;
+        }
+
+        .info strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Header Test Server</h1>
+        <p class="subtitle">Test your header modifications by making requests below</p>
+
+        <div class="info">
+            <strong>Instructions:</strong>
+            Configure headers in the extension popup, then click the buttons below.
+            Check the server console to see the request headers.
+        </div>
+
+        <div class="button-group">
+            <button class="btn-get" onclick="makeRequest('GET')">GET Request</button>
+            <button class="btn-post" onclick="makeRequest('POST')">POST Request</button>
+            <button class="btn-patch" onclick="makeRequest('PATCH')">PATCH Request</button>
+            <button class="btn-delete" onclick="makeRequest('DELETE')">DELETE Request</button>
+            <button class="btn-put" onclick="makeRequest('PUT')">PUT Request</button>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-get" onclick="makeRequest('GET', '/api/test')">GET /api/test</button>
+            <button class="btn-post" onclick="makeRequest('POST', '/api/test')">POST /api/test</button>
+        </div>
+
+        <div class="response-section">
+            <div class="response-title">Last Response:</div>
+            <div id="response" class="response-box loading">No requests made yet. Click a button above to test.</div>
+        </div>
+    </div>
+
+    <script>
+        async function makeRequest(method, path = '/') {
+            const responseDiv = document.getElementById('response');
+            responseDiv.textContent = `Making ${method} request to ${path}...`;
+            responseDiv.className = 'response-box loading';
+
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+
+                // Add body for POST, PATCH, PUT
+                if (['POST', 'PATCH', 'PUT'].includes(method)) {
+                    options.body = JSON.stringify({
+                        test: true,
+                        method: method,
+                        timestamp: new Date().toISOString()
+                    });
+                }
+
+                const response = await fetch(`http://localhost:5000${path}`, options);
+                const data = await response.json();
+
+                responseDiv.className = 'response-box success';
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseDiv.className = 'response-box error';
+                responseDiv.textContent = `Error: ${error.message}\n\nMake sure the server is running on http://localhost:5000`;
+            }
+        }
+    </script>
+</body>
+</html>
+
