@@ -9,6 +9,16 @@ A Chrome browser extension that allows you to modify HTTP request headers per do
 - Automatically applies to all HTTP(S) requests for configured domains
 - Port-aware (handles `localhost:5000` correctly)
 
+## Screenshots
+
+### Default state
+
+![small screenshot of the extension on github.com with no headers active](images/default_state.png)
+
+### With headers defined
+
+![small screenshot of the extension on github.com with 2 headers defined, one inactive](images/with_headers_defined.png)
+
 ## Quick Start
 
 1. Load the extension: `chrome://extensions/` → Enable Developer mode → Load unpacked
